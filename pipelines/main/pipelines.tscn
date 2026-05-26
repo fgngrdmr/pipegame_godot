@@ -1,0 +1,118 @@
+[gd_scene format=4 uid="uid://c3ji24j718fi4"]
+
+[ext_resource type="Texture2D" uid="uid://cm2jm3o4w1ljn" path="res://sprites/BGNeon.png" id="1_gff8x"]
+[ext_resource type="Texture2D" uid="uid://cf0m6q5naehx8" path="res://sprites/allpipes.png" id="1_jmbbk"]
+[ext_resource type="Script" uid="uid://bk4vt8uuywtqm" path="res://main/tile_map_layer.gd" id="2_gff8x"]
+[ext_resource type="FontFile" uid="uid://btbihuko4t7jh" path="res://sprites/pixel_font.ttf" id="4_d35ea"]
+[ext_resource type="AudioStream" uid="uid://cltmecblqnxds" path="res://sprites/nintendo-game-boy-startup.mp3" id="4_ek244"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h6rg1"]
+texture = ExtResource("1_jmbbk")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = [Vector2i(0, -1), Vector2i(0, 1)]
+1:0/0 = 0
+1:0/0/custom_data_0 = [Vector2i(-1, 0), Vector2i(1, 0)]
+2:0/0 = 0
+2:0/0/custom_data_0 = [Vector2i(-1, 0), Vector2i(0, -1)]
+3:0/0 = 0
+3:0/0/custom_data_0 = [Vector2i(1, 0), Vector2i(0, -1)]
+4:0/0 = 0
+4:0/0/custom_data_0 = [Vector2i(1, 0), Vector2i(0, 1)]
+5:0/0 = 0
+5:0/0/custom_data_0 = [Vector2i(-1, 0), Vector2i(0, 1)]
+6:0/0 = 0
+6:0/0/custom_data_0 = [Vector2i(0, 1)]
+7:0/0 = 0
+7:0/0/custom_data_0 = [Vector2i(-1, 0)]
+8:0/0 = 0
+8:0/0/custom_data_0 = [Vector2i(0, -1)]
+10:0/0 = 0
+10:0/0/custom_data_0 = [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]
+9:0/0 = 0
+9:0/0/custom_data_0 = [Vector2i(1, 0)]
+11:0/0 = 0
+11:0/0/custom_data_0 = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1)]
+12:0/0 = 0
+12:0/0/custom_data_0 = [Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+13:0/0 = 0
+13:0/0/custom_data_0 = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, 1)]
+14:0/0 = 0
+14:0/0/custom_data_0 = [Vector2i(-1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+
+[sub_resource type="TileSet" id="TileSet_ayim2"]
+tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "connections"
+custom_data_layer_0/type = 28
+sources/0 = SubResource("TileSetAtlasSource_h6rg1")
+
+[node name="main_game" type="Node2D" unique_id=1676815498]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=174562570]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -208.0
+offset_right = 2000.0
+offset_bottom = 1136.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_gff8x")
+stretch_mode = 1
+
+[node name="pipes_layer" type="TileMapLayer" parent="." unique_id=1016352038]
+tile_map_data = PackedByteArray("AAABAAEAAAAGAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAACAAAAAAACAAUAAAACAAAAAAACAAQAAAADAAAAAAADAAQAAAAAAAAAAAAEAAQAAAABAAAAAAAFAAQAAAABAAAAAAAGAAQAAAACAAAAAAAGAAUAAAABAAAAAAAGAAYAAAABAAAAAAAGAAcAAAAKAAAAAAAHAAcAAAAHAAAAAAA=")
+tile_set = SubResource("TileSet_ayim2")
+script = ExtResource("2_gff8x")
+
+[node name="start!_sound" type="AudioStreamPlayer2D" parent="pipes_layer" unique_id=1213962374]
+stream = ExtResource("4_ek244")
+
+[node name="finish!_sound" type="AudioStreamPlayer2D" parent="pipes_layer" unique_id=1969815603]
+stream = ExtResource("4_ek244")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1762764258]
+
+[node name="start!_label" type="Label" parent="CanvasLayer" unique_id=19611650]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.5
+offset_top = -8.5
+offset_right = 30.5
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+pivot_offset = Vector2(31.5, 8.5)
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_d35ea")
+text = "START!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="finish!_label" type="Label" parent="CanvasLayer" unique_id=1974248470]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -8.5
+offset_right = 36.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+pivot_offset = Vector2(36, 8.5)
+theme_override_fonts/font = ExtResource("4_d35ea")
+text = "FINISH!"
+horizontal_alignment = 1
+vertical_alignment = 1
